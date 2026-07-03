@@ -1,0 +1,133 @@
+table VW_Analisi_Costo_Lavoro
+	lineageTag: 8dca2217-376f-4554-8d43-5bb050e30078
+
+	column 'Tipologia di CCNL'
+		dataType: string
+		lineageTag: 2e0cbb68-2b58-42a8-bb8b-1a221c5687e0
+		summarizeBy: none
+		sourceColumn: Tipologia di CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Dipendenti'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2241be27-c30e-4692-a304-bfd20d8f1179
+		summarizeBy: sum
+		sourceColumn: Numero Dipendenti
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Lordo in Busta'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 64e699fa-126d-48ff-8978-80dee8cd0261
+		summarizeBy: sum
+		sourceColumn: Media Lordo in Busta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Totale Lordo Mese'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 72d24190-1ec1-47b6-8c37-965da9f31bf5
+		summarizeBy: sum
+		sourceColumn: Totale Lordo Mese
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Massimo Lordo Mese'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 72cd2af0-1b53-4225-a5ce-77cc0d2868a2
+		summarizeBy: sum
+		sourceColumn: Massimo Lordo Mese
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Minimo Lordo Mese'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: bb53edc3-fce5-4bf9-98ca-8aad86a91289
+		summarizeBy: sum
+		sourceColumn: Minimo Lordo Mese
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Netto da Pagare'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: e8cc37cd-e311-4318-ab52-4a6e430b7293
+		summarizeBy: sum
+		sourceColumn: Media Netto da Pagare
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Totale Netto Mese'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: bef464f4-309e-4bd6-89c6-69787d3f9f3f
+		summarizeBy: sum
+		sourceColumn: Totale Netto Mese
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Massimo Netto Mese'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: d60b914f-c4b3-46d5-a38d-6a2e73547154
+		summarizeBy: sum
+		sourceColumn: Massimo Netto Mese
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Minimo Netto Mese'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: d892c922-9b97-4700-8bdd-94b869def61f
+		summarizeBy: sum
+		sourceColumn: Minimo Netto Mese
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Percentuale Cuneo Fiscale'
+		dataType: double
+		lineageTag: 2c837675-419a-4167-a47f-1c309e45277a
+		summarizeBy: sum
+		sourceColumn: Percentuale Cuneo Fiscale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_Analisi_Costo_Lavoro = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Analisi_Costo_Lavoro = ERP_Payroll_System{[Schema="dbo",Item="VW_Analisi_Costo_Lavoro"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_VW_Analisi_Costo_Lavoro,{{"Percentuale Cuneo Fiscale", Percentage.Type}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Massimo Lordo Mese", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"Minimo Lordo Mese", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Changed Type with Locale1", {{"Media Netto da Pagare", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale3" = Table.TransformColumnTypes(#"Changed Type with Locale2", {{"Media Lordo in Busta", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale4" = Table.TransformColumnTypes(#"Changed Type with Locale3", {{"Totale Lordo Mese", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale5" = Table.TransformColumnTypes(#"Changed Type with Locale4", {{"Totale Netto Mese", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale6" = Table.TransformColumnTypes(#"Changed Type with Locale5", {{"Massimo Netto Mese", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale7" = Table.TransformColumnTypes(#"Changed Type with Locale6", {{"Minimo Netto Mese", Currency.Type}}, "it-IT")
+				in
+				    #"Changed Type with Locale7"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

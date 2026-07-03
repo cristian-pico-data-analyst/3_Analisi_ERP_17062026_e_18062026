@@ -1,0 +1,66 @@
+table VW_Assenteismo_Vs_Straordinari
+	lineageTag: 4178aa3f-5fda-46a6-9abd-1636b98250a4
+
+	column Livello
+		dataType: string
+		lineageTag: 0514f89e-0ac2-467c-b493-e634cba459df
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dipendenti Coinvolti'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c4ebd30-5bc4-46be-81a7-e23efc799190
+		summarizeBy: sum
+		sourceColumn: Dipendenti Coinvolti
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ore Straordinario Totali'
+		dataType: double
+		lineageTag: 3060fa68-07b9-4996-820d-175f5dfd8d7d
+		summarizeBy: sum
+		sourceColumn: Ore Straordinario Totali
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ore/Giorni Assenza'
+		dataType: double
+		lineageTag: 95c3d419-5369-4109-8f87-5c29160f699d
+		summarizeBy: sum
+		sourceColumn: Ore/Giorni Assenza
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Costo Straordinari'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 48d203d5-1507-4ab9-9a9a-e67b8eddec59
+		summarizeBy: sum
+		sourceColumn: Costo Straordinari
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition VW_Assenteismo_Vs_Straordinari = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Assenteismo_Vs_Straordinari = ERP_Payroll_System{[Schema="dbo",Item="VW_Assenteismo_Vs_Straordinari"]}[Data],
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(dbo_VW_Assenteismo_Vs_Straordinari, {{"Costo Straordinari", Currency.Type}}, "it-IT")
+				in
+				    #"Changed Type with Locale"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

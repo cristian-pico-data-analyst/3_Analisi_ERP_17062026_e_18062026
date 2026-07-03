@@ -1,0 +1,156 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "4fa4c536d5a2445b0a0a",
+  "position": {
+    "x": 583.90438247011946,
+    "y": 280.47808764940237,
+    "z": 3000,
+    "height": 439.84063745019915,
+    "width": 684.62151394422312,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "hundredPercentStackedColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_ESG_Gender_Pay_Gap"
+                    }
+                  },
+                  "Property": "CCNL"
+                }
+              },
+              "queryRef": "VW_ESG_Gender_Pay_Gap.CCNL",
+              "nativeQueryRef": "CCNL",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_ESG_Gender_Pay_Gap"
+                        }
+                      },
+                      "Property": "Organico Donne"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_ESG_Gender_Pay_Gap.Organico Donne)",
+              "nativeQueryRef": "Organico Donne",
+              "displayName": "Organico Donne"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_ESG_Gender_Pay_Gap"
+                        }
+                      },
+                      "Property": "Organico Uomini"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_ESG_Gender_Pay_Gap.Organico Uomini)",
+              "nativeQueryRef": "Organico Uomini",
+              "displayName": "Organico Uomini"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "VW_ESG_Gender_Pay_Gap"
+                      }
+                    },
+                    "Property": "Organico Donne"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% Organico'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percentuale Organico per differente CCNL'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

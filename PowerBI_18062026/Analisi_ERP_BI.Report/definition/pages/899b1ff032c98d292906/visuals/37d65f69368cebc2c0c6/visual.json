@@ -1,0 +1,83 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "37d65f69368cebc2c0c6",
+  "position": {
+    "x": 583.90438247011946,
+    "y": 110.91633466135457,
+    "z": 4000,
+    "height": 156.81274900398407,
+    "width": 469.1633466135458,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_ESG_Gender_Pay_Gap"
+                    }
+                  },
+                  "Property": "Livello"
+                }
+              },
+              "queryRef": "VW_ESG_Gender_Pay_Gap.Livello",
+              "nativeQueryRef": "Livello",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_ESG_Gender_Pay_Gap"
+                        }
+                      },
+                      "Property": "Media Superminimo Donne"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(VW_ESG_Gender_Pay_Gap.Media Superminimo Donne)",
+              "nativeQueryRef": "Media Superminimo Donne",
+              "displayName": "Media Superminimo Donne"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_ESG_Gender_Pay_Gap"
+                        }
+                      },
+                      "Property": "Media Superminimo Uomini"
+                    }
+                  },
+                  "Function": 3
+                }
+              },
+              "queryRef": "Min(VW_ESG_Gender_Pay_Gap.Media Superminimo Uomini)",
+              "nativeQueryRef": "Media Superminimo Uomini",
+              "displayName": "Media Superminimo Uomini"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

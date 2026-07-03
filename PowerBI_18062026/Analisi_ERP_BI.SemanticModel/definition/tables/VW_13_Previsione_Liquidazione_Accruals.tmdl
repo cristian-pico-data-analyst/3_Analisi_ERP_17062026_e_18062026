@@ -1,0 +1,107 @@
+table VW_13_Previsione_Liquidazione_Accruals
+	lineageTag: 1eeeae34-452b-4087-b758-95d35eae239b
+
+	column ID_Cedolino
+		dataType: int64
+		formatString: 0
+		lineageTag: 06bfeea6-c3a2-4733-8356-1bb33ba0fb46
+		summarizeBy: sum
+		sourceColumn: ID_Cedolino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mese Competenza'
+		dataType: string
+		lineageTag: 7d135a8f-fc7f-43b3-92d5-aa2d7f947726
+		summarizeBy: none
+		sourceColumn: Mese Competenza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dipendente
+		dataType: string
+		lineageTag: fb8fbfb2-3fe6-447b-a532-21aac306b754
+		summarizeBy: none
+		sourceColumn: Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCNL
+		dataType: string
+		lineageTag: 37cefac9-a604-4ff0-a6c1-42a1c34f6993
+		summarizeBy: none
+		sourceColumn: CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Livello
+		dataType: string
+		lineageTag: c5e5ec9f-4b44-4658-b011-3f7bfa2dee2c
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fondo TFR Accantonato'
+		dataType: decimal
+		lineageTag: 6491b1fb-e382-4d44-89f2-b87c6229665f
+		summarizeBy: sum
+		sourceColumn: Fondo TFR Accantonato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ferie Residue (Ore)'
+		dataType: double
+		lineageTag: f2ec3829-6600-4b15-bc77-ee2fe857ecb9
+		summarizeBy: sum
+		sourceColumn: Ferie Residue (Ore)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Costo Orario Stimato'
+		dataType: decimal
+		lineageTag: 7effb989-d8d6-45e3-980e-a3fa7a61a6a1
+		summarizeBy: sum
+		sourceColumn: Costo Orario Stimato
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Debito Ferie Monetizzato'
+		dataType: decimal
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: a96ac14c-172d-49be-a599-24e9ad8a896e
+		summarizeBy: sum
+		sourceColumn: Debito Ferie Monetizzato
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Esposizione Finanziaria Totale'
+		dataType: decimal
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: c99fc64a-f622-430f-9869-baf8739fefa4
+		summarizeBy: sum
+		sourceColumn: Esposizione Finanziaria Totale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_13_Previsione_Liquidazione_Accruals = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_13_Previsione_Liquidazione_Accruals = ERP_Payroll_System{[Schema="dbo",Item="VW_13_Previsione_Liquidazione_Accruals"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_VW_13_Previsione_Liquidazione_Accruals,{{"Fondo TFR Accantonato", Currency.Type}, {"Costo Orario Stimato", Currency.Type}, {"Debito Ferie Monetizzato", Currency.Type}, {"Esposizione Finanziaria Totale", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

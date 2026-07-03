@@ -1,0 +1,86 @@
+relationship AutoDetected_65a8d282-ed9a-4990-9908-61c8e3a07cd9
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: VW_Analisi_Passivita_Aziendali.'Tipologia di CCNL'
+	toColumn: VW_Analisi_Costo_Lavoro.'Tipologia di CCNL'
+
+relationship AutoDetected_18bda840-8f8b-4898-b1f0-da43a35717b5
+	fromColumn: VW_Elenco_Dipendenti_Attivi.'Tipologia di CCNL'
+	toColumn: VW_Analisi_Costo_Lavoro.'Tipologia di CCNL'
+
+relationship AutoDetected_9262db95-e743-41e0-a92f-396a9a05d35b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: VW_Forchetta_Retributiva.'Tipologia di CCNL'
+	toColumn: VW_Analisi_Costo_Lavoro.'Tipologia di CCNL'
+
+relationship AutoDetected_7933b886-c1e0-4ad9-806b-e03cae21db3e
+	fromColumn: VW_Mappatura_Demografica.'Tipologia di CCNL'
+	toColumn: VW_Analisi_Costo_Lavoro.'Tipologia di CCNL'
+
+relationship AutoDetected_185624b1-8d76-49dc-83c6-50ffc1dd74d8
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: VW_Tasso_Smaltimento_Ferie.'Tipologia di CCNL'
+	toColumn: VW_Analisi_Costo_Lavoro.'Tipologia di CCNL'
+
+relationship AutoDetected_e5059476-f531-4650-bac6-bb73e3a469c1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: VW_Assenteismo_Vs_Straordinari.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_061ee0b2-cc6e-4b96-8444-7e40d3162469
+	fromColumn: VW_BustaPaga_LibroUnico.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_d9a85259-d83c-4582-8f6c-254f7907d822
+	fromColumn: VW_Elenco_Dipendenti_Attivi.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_5468a30d-266b-4d8f-92c7-25b3b10ee89a
+	fromColumn: VW_Mappatura_Demografica.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_3e3269e3-9f9d-401c-a897-ae3f8fdb32ca
+	fromColumn: VW_13_Previsione_Liquidazione_Accruals.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_e6fb75b9-1b81-458f-ad98-c44e53d9993b
+	fromColumn: VW_ESG_Gender_Pay_Gap.Livello
+	toColumn: VW_Analisi_Superminimi.Livello
+
+relationship AutoDetected_0f76f8c4-044d-4ee8-a966-0d7775084177
+	fromColumn: VW_11_Oneri_Sociali_Costo_Aziendale.'Mese Competenza'
+	toColumn: VW_10_Analisi_FTE.'Mese Competenza'
+
+relationship AutoDetected_c329af00-4834-49e8-8ab3-16faec745dbb
+	fromColumn: VW_12_Incidenza_Cuneo_Fiscale.'Mese Competenza'
+	toColumn: VW_10_Analisi_FTE.'Mese Competenza'
+
+relationship AutoDetected_da43abd8-7308-4254-a6a3-9246edb19210
+	fromColumn: VW_13_Previsione_Liquidazione_Accruals.'Mese Competenza'
+	toColumn: VW_10_Analisi_FTE.'Mese Competenza'
+
+relationship AutoDetected_e2c5a657-8acd-4f1c-987a-91531a4583f9
+	isActive: false
+	fromColumn: VW_BustaPaga_LibroUnico.Dipendente
+	toColumn: VW_13_Previsione_Liquidazione_Accruals.Dipendente
+
+relationship AutoDetected_bbfe60a1-9319-4851-b5ed-b5747333b723
+	isActive: false
+	fromColumn: VW_11_Oneri_Sociali_Costo_Aziendale.Dipendente
+	toColumn: VW_13_Previsione_Liquidazione_Accruals.Dipendente
+
+relationship AutoDetected_ba450daf-0213-4483-9ed1-051849256360
+	isActive: false
+	fromColumn: VW_12_Incidenza_Cuneo_Fiscale.Dipendente
+	toColumn: VW_13_Previsione_Liquidazione_Accruals.Dipendente
+
+relationship AutoDetected_4e99e406-4143-499a-bc9f-0956421a136f
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: VW_12_Incidenza_Cuneo_Fiscale.ID_Cedolino
+	toColumn: VW_11_Oneri_Sociali_Costo_Aziendale.ID_Cedolino
+

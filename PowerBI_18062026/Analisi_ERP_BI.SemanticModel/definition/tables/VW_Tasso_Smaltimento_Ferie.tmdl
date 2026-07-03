@@ -1,0 +1,61 @@
+table VW_Tasso_Smaltimento_Ferie
+	lineageTag: 4ec82d79-4d8d-4730-ae81-a9c096cc89b7
+
+	column 'Tipologia di CCNL'
+		dataType: string
+		lineageTag: f4b9852e-276a-4b3c-8866-54ea069ac8ca
+		summarizeBy: none
+		sourceColumn: Tipologia di CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Totale Ferie Maturate'
+		dataType: double
+		lineageTag: b9641f13-2fa9-464a-b735-84971b72b9ee
+		summarizeBy: sum
+		sourceColumn: Totale Ferie Maturate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Totale Ferie Godute'
+		dataType: double
+		lineageTag: 72681ee6-aa5d-4db3-b7b9-b83d5b165152
+		summarizeBy: sum
+		sourceColumn: Totale Ferie Godute
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tasso Smaltimento Mensile'
+		dataType: string
+		lineageTag: 8866845b-7ab3-4174-8f34-d20739d012f5
+		summarizeBy: none
+		sourceColumn: Tasso Smaltimento Mensile
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Debito Ferie Residue'
+		dataType: double
+		lineageTag: 1bf5d3b5-f621-4f44-a0ba-b2a60e0c0645
+		summarizeBy: sum
+		sourceColumn: Debito Ferie Residue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_Tasso_Smaltimento_Ferie = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Tasso_Smaltimento_Ferie = ERP_Payroll_System{[Schema="dbo",Item="VW_Tasso_Smaltimento_Ferie"]}[Data]
+				in
+				    dbo_VW_Tasso_Smaltimento_Ferie
+
+	annotation PBI_ResultType = Table
+

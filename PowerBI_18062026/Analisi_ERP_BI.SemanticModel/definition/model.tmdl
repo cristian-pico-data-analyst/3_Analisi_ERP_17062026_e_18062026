@@ -1,0 +1,32 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["VW_Analisi_Costo_Lavoro","VW_Analisi_Passivita_Aziendali","VW_Analisi_Superminimi","VW_Assenteismo_Vs_Straordinari","VW_BustaPaga_LibroUnico","VW_Elenco_Dipendenti_Attivi","VW_Forchetta_Retributiva","VW_Mappatura_Demografica","VW_Tasso_Smaltimento_Ferie","VW_10_Analisi_FTE","VW_11_Oneri_Sociali_Costo_Aziendale","VW_12_Incidenza_Cuneo_Fiscale","VW_13_Previsione_Liquidazione_Accruals","VW_ESG_Gender_Pay_Gap","VW_Eta_Dipendenti"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table VW_Analisi_Costo_Lavoro
+ref table VW_Analisi_Passivita_Aziendali
+ref table VW_Analisi_Superminimi
+ref table VW_Assenteismo_Vs_Straordinari
+ref table VW_BustaPaga_LibroUnico
+ref table VW_Elenco_Dipendenti_Attivi
+ref table VW_Forchetta_Retributiva
+ref table VW_Mappatura_Demografica
+ref table VW_Tasso_Smaltimento_Ferie
+ref table VW_10_Analisi_FTE
+ref table VW_11_Oneri_Sociali_Costo_Aziendale
+ref table VW_12_Incidenza_Cuneo_Fiscale
+ref table VW_13_Previsione_Liquidazione_Accruals
+ref table VW_ESG_Gender_Pay_Gap
+ref table VW_Eta_Dipendenti
+
+ref cultureInfo en-GB
+

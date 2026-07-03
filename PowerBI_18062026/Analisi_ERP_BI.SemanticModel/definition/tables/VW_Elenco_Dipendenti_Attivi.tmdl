@@ -1,0 +1,39 @@
+table VW_Elenco_Dipendenti_Attivi
+	lineageTag: fd28bbf3-0640-4e95-bcd1-d512d2bbfe98
+
+	column 'Nome Completo'
+		dataType: string
+		lineageTag: 175d6b35-e5d1-4027-a736-fb03bc504e2d
+		summarizeBy: none
+		sourceColumn: Nome Completo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipologia di CCNL'
+		dataType: string
+		lineageTag: 88e987dd-7375-461b-9458-d254fcfa0be4
+		summarizeBy: none
+		sourceColumn: Tipologia di CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Livello
+		dataType: string
+		lineageTag: 3499a3f9-d793-4f26-9adf-ab0846c99def
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_Elenco_Dipendenti_Attivi = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Elenco_Dipendenti_Attivi = ERP_Payroll_System{[Schema="dbo",Item="VW_Elenco_Dipendenti_Attivi"]}[Data]
+				in
+				    dbo_VW_Elenco_Dipendenti_Attivi
+
+	annotation PBI_ResultType = Table
+

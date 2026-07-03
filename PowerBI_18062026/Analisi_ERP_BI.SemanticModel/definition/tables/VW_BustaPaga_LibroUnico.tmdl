@@ -1,0 +1,219 @@
+table VW_BustaPaga_LibroUnico
+	lineageTag: 2b04dbc9-cc9c-4208-92f9-edf2c3434892
+
+	column 'Numero Cedolino'
+		dataType: string
+		lineageTag: 43c73615-d979-43bf-8df7-ccf6722327f8
+		summarizeBy: none
+		sourceColumn: Numero Cedolino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mese Competenza'
+		dataType: string
+		lineageTag: c8f82758-02d1-4dd3-aa4e-b7658c5a8480
+		summarizeBy: none
+		sourceColumn: Mese Competenza
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dipendente
+		dataType: string
+		lineageTag: d7fe7809-4cc2-451b-a4b9-41e9a6bebb79
+		summarizeBy: none
+		sourceColumn: Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Codice Fiscale'
+		dataType: string
+		lineageTag: 217d8911-6baa-46cb-8559-3cc6a24f77f1
+		summarizeBy: none
+		sourceColumn: Codice Fiscale
+
+		annotation SummarizationSetBy = Automatic
+
+	column IBAN
+		dataType: string
+		lineageTag: 0c9dfbd5-d9a5-4e5c-93fe-3e0dd4892ce5
+		summarizeBy: none
+		sourceColumn: IBAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CCNL Applicato'
+		dataType: string
+		lineageTag: fded266b-9765-4541-865b-2e8087307b2f
+		summarizeBy: none
+		sourceColumn: CCNL Applicato
+
+		annotation SummarizationSetBy = Automatic
+
+	column Livello
+		dataType: string
+		lineageTag: 188fe7c2-39e9-463d-b558-4c645649e85b
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% Part-Time'
+		dataType: double
+		lineageTag: 37f194ad-2563-4101-b5cb-3979da06f0ea
+		summarizeBy: sum
+		sourceColumn: % Part-Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Paga Base Mensile'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 5594f303-8395-4931-ae11-993c65fe3dd2
+		summarizeBy: sum
+		sourceColumn: Paga Base Mensile
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contingenza
+		dataType: decimal
+		lineageTag: e32a485e-a328-43c1-8765-88d274437765
+		summarizeBy: sum
+		sourceColumn: Contingenza
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Superminimo
+		dataType: decimal
+		lineageTag: ecfe6b16-3bf2-409c-8f0a-68414fb21970
+		summarizeBy: sum
+		sourceColumn: Superminimo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Codice Voce'
+		dataType: string
+		lineageTag: 2f3115ce-e5ec-4df7-97cd-c45e9cde4344
+		summarizeBy: none
+		sourceColumn: Codice Voce
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Descrizione Voce'
+		dataType: string
+		lineageTag: 388063ab-c93a-48be-882c-967f9679c22e
+		summarizeBy: none
+		sourceColumn: Descrizione Voce
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantita (Ore/Giorni)'
+		dataType: int64
+		lineageTag: 76aeb8fe-5f61-4c12-b34d-fe7700ecbb6a
+		summarizeBy: sum
+		sourceColumn: Quantita (Ore/Giorni)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tariffa Unitaria'
+		dataType: decimal
+		lineageTag: 00fd73c4-56e9-44b2-bdc0-9202ce42f8f0
+		summarizeBy: sum
+		sourceColumn: Tariffa Unitaria
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Importo Competenza'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 1e9ca9d8-975e-4ede-ba8a-7ac6e432cfe5
+		summarizeBy: sum
+		sourceColumn: Importo Competenza
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Importo Trattenuta'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: c85f1616-f779-48d6-9f7e-b2bf133fa878
+		summarizeBy: sum
+		sourceColumn: Importo Trattenuta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Totale Lordo'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: a3ff7bee-e56a-4dc6-89a3-2dafc1c3a213
+		summarizeBy: sum
+		sourceColumn: Totale Lordo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Netto in Busta'
+		dataType: decimal
+		formatString: "€"\ #,0.00;-"€"\ #,0.00;"€"\ #,0.00
+		lineageTag: 53bea2d1-1676-4def-8640-767198ce2ecc
+		summarizeBy: sum
+		sourceColumn: Netto in Busta
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ferie Maturate Mese'
+		dataType: int64
+		lineageTag: dc33fff9-9329-44d2-a62f-c5c3c4f6b9d1
+		summarizeBy: sum
+		sourceColumn: Ferie Maturate Mese
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ferie Residue Totali'
+		dataType: int64
+		lineageTag: dc73d743-234a-4594-ad84-06131ba60ef1
+		summarizeBy: sum
+		sourceColumn: Ferie Residue Totali
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'TFR Accantonato Anno'
+		dataType: decimal
+		lineageTag: 2dfc3ff8-c0a2-4289-8b0a-d1276c6e0664
+		summarizeBy: sum
+		sourceColumn: TFR Accantonato Anno
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_BustaPaga_LibroUnico = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_BustaPaga_LibroUnico = ERP_Payroll_System{[Schema="dbo",Item="VW_BustaPaga_LibroUnico"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_VW_BustaPaga_LibroUnico,{{"Paga Base Mensile", Currency.Type}, {"Contingenza", Currency.Type}, {"Superminimo", Currency.Type}, {"Tariffa Unitaria", Currency.Type}, {"Importo Competenza", Currency.Type}, {"Importo Trattenuta", Currency.Type}, {"Totale Lordo", Currency.Type}, {"Netto in Busta", Currency.Type}, {"TFR Accantonato Anno", Currency.Type}, {"Mese Competenza", type date}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Mese Competenza", type text}}, "it-IT"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"Mese Competenza", type date}, {"Quantita (Ore/Giorni)", Int64.Type}, {"Ferie Maturate Mese", Int64.Type}, {"Ferie Residue Totali", Int64.Type}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

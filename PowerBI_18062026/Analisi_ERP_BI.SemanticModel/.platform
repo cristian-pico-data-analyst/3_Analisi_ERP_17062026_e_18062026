@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Analisi_ERP_BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "efc34737-e4b7-47fe-9aab-0cb781937ec4"
+  }
+}

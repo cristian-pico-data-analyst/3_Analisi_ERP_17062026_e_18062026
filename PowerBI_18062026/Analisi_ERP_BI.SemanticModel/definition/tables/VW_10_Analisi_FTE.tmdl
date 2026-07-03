@@ -1,0 +1,40 @@
+table VW_10_Analisi_FTE
+	lineageTag: 985cfc26-e9ab-4fcb-8d73-81afe6c28b1c
+
+	column 'Mese Competenza'
+		dataType: string
+		lineageTag: c8cf14e2-2f66-4520-8529-16da7a9c7f52
+		summarizeBy: none
+		sourceColumn: Mese Competenza
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Headcount Fisico'
+		dataType: int64
+		formatString: 0
+		lineageTag: fe656404-9acc-4674-8d30-6e6aa8605fcb
+		summarizeBy: sum
+		sourceColumn: Headcount Fisico
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FTE (Forza Lavoro Effettiva)'
+		dataType: double
+		lineageTag: 619b3b31-99b3-4c15-af2b-49e8b7974418
+		summarizeBy: sum
+		sourceColumn: FTE (Forza Lavoro Effettiva)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_10_Analisi_FTE = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_10_Analisi_FTE = ERP_Payroll_System{[Schema="dbo",Item="VW_10_Analisi_FTE"]}[Data]
+				in
+				    dbo_VW_10_Analisi_FTE
+

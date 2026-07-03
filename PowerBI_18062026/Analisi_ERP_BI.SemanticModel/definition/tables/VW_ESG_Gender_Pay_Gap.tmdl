@@ -1,0 +1,87 @@
+table VW_ESG_Gender_Pay_Gap
+	lineageTag: a460e030-7eac-4f85-9b74-ec6233e410c3
+
+	column CCNL
+		dataType: string
+		lineageTag: 13fc4ff4-0b9c-4099-865b-69991783fec6
+		summarizeBy: none
+		sourceColumn: CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Livello
+		dataType: string
+		lineageTag: 56e563b2-2453-4a7a-b667-bea520a928e3
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organico Uomini'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2793cbf-94f9-4ec8-bf50-cccabe5f7d89
+		summarizeBy: sum
+		sourceColumn: Organico Uomini
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Organico Donne'
+		dataType: int64
+		formatString: 0
+		lineageTag: a9be2a4f-b8b0-4a28-8ba3-daf2535292d1
+		summarizeBy: sum
+		sourceColumn: Organico Donne
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Base Uomini'
+		dataType: string
+		lineageTag: dce686dd-65e5-4ff4-af17-9dec3a0aab16
+		summarizeBy: none
+		sourceColumn: Media Base Uomini
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Base Donne'
+		dataType: string
+		lineageTag: 9a89179c-2e6b-4db9-b03d-a00f04e7dd4c
+		summarizeBy: none
+		sourceColumn: Media Base Donne
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gender Pay Gap (%)'
+		dataType: string
+		lineageTag: 30a60f20-e7e3-453f-9047-645feacd58b4
+		summarizeBy: none
+		sourceColumn: Gender Pay Gap (%)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Superminimo Uomini'
+		dataType: string
+		lineageTag: 34ccfe34-2d0b-49aa-a6dc-dd6b4f7c4a50
+		summarizeBy: none
+		sourceColumn: Media Superminimo Uomini
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Media Superminimo Donne'
+		dataType: string
+		lineageTag: 2696f408-08bf-4352-b6d8-1c77560d53ce
+		summarizeBy: none
+		sourceColumn: Media Superminimo Donne
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_ESG_Gender_Pay_Gap = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_ESG_Gender_Pay_Gap = ERP_Payroll_System{[Schema="dbo",Item="VW_ESG_Gender_Pay_Gap"]}[Data]
+				in
+				    dbo_VW_ESG_Gender_Pay_Gap
+

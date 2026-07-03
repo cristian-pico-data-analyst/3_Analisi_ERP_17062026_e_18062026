@@ -1,0 +1,88 @@
+table VW_11_Oneri_Sociali_Costo_Aziendale
+	lineageTag: 5add0dc3-08b9-4c4a-872f-0fb52a36ae46
+
+	column ID_Cedolino
+		dataType: int64
+		formatString: 0
+		lineageTag: 93af91d8-b11b-406d-b07f-2c6c1d433d82
+		summarizeBy: sum
+		sourceColumn: ID_Cedolino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mese Competenza'
+		dataType: string
+		lineageTag: 3f5f0761-a047-4735-9c54-7156b534f5aa
+		summarizeBy: none
+		sourceColumn: Mese Competenza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dipendente
+		dataType: string
+		lineageTag: c980d8d7-d524-4453-a8ca-ddafccf00a2e
+		summarizeBy: none
+		sourceColumn: Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCNL
+		dataType: string
+		lineageTag: 58966264-db0a-4869-809a-16e5c9fcdd38
+		summarizeBy: none
+		sourceColumn: CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lordo Dipendente'
+		dataType: decimal
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: 29388491-6f60-4bf3-9986-05d78d19e3fc
+		summarizeBy: sum
+		sourceColumn: Lordo Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Oneri Sociali INPS Azienda'
+		dataType: decimal
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: 34981fc2-7e00-4c1e-9e11-0f6df95a844f
+		summarizeBy: sum
+		sourceColumn: Oneri Sociali INPS Azienda
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Accantonamento TFR Mese'
+		dataType: decimal
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		lineageTag: d1bc251a-b362-4d00-bf79-148982b27384
+		summarizeBy: sum
+		sourceColumn: Accantonamento TFR Mese
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Costo Aziendale Totale'
+		dataType: decimal
+		lineageTag: 82f210e2-2ef9-4a2f-8a42-45c219971397
+		summarizeBy: sum
+		sourceColumn: Costo Aziendale Totale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_11_Oneri_Sociali_Costo_Aziendale = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_11_Oneri_Sociali_Costo_Aziendale = ERP_Payroll_System{[Schema="dbo",Item="VW_11_Oneri_Sociali_Costo_Aziendale"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_VW_11_Oneri_Sociali_Costo_Aziendale,{{"Lordo Dipendente", Currency.Type}, {"Oneri Sociali INPS Azienda", Currency.Type}, {"Accantonamento TFR Mese", Currency.Type}, {"Costo Aziendale Totale", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

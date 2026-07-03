@@ -1,0 +1,82 @@
+table VW_Forchetta_Retributiva
+	lineageTag: c0544cb8-1620-4795-b032-e485c3742b5a
+
+	column 'Tipologia di CCNL'
+		dataType: string
+		lineageTag: 3af2f2a3-8019-48ea-b026-f6773b545408
+		summarizeBy: none
+		sourceColumn: Tipologia di CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contratti Attivi'
+		dataType: int64
+		formatString: 0
+		lineageTag: 999185b6-a901-406f-9fd9-a20029a4ab92
+		summarizeBy: sum
+		sourceColumn: Contratti Attivi
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stipendio Base Minimo'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 476dae96-f138-4515-91c7-4fedf25a3ba1
+		summarizeBy: sum
+		sourceColumn: Stipendio Base Minimo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Stipendio Base Massimo'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 4596bb0a-9ad4-4565-b669-7c4935cad914
+		summarizeBy: sum
+		sourceColumn: Stipendio Base Massimo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Stipendio Base Medio'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: 25e85395-2401-4b19-b6e5-28ffd09699b2
+		summarizeBy: sum
+		sourceColumn: Stipendio Base Medio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column 'Forchetta Retributiva (Gap)'
+		dataType: decimal
+		formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+		lineageTag: ab4f49d4-ba3b-46d4-b28c-008a6a7a86a6
+		summarizeBy: sum
+		sourceColumn: Forchetta Retributiva (Gap)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	partition VW_Forchetta_Retributiva = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Forchetta_Retributiva = ERP_Payroll_System{[Schema="dbo",Item="VW_Forchetta_Retributiva"]}[Data],
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(dbo_VW_Forchetta_Retributiva, {{"Stipendio Base Minimo", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"Stipendio Base Massimo", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale2" = Table.TransformColumnTypes(#"Changed Type with Locale1", {{"Stipendio Base Medio", Currency.Type}}, "it-IT"),
+				    #"Changed Type with Locale3" = Table.TransformColumnTypes(#"Changed Type with Locale2", {{"Forchetta Retributiva (Gap)", Currency.Type}}, "it-IT")
+				in
+				    #"Changed Type with Locale3"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

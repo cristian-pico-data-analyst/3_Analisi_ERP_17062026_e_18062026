@@ -1,0 +1,91 @@
+table VW_12_Incidenza_Cuneo_Fiscale
+	lineageTag: e9c2e279-0c64-462f-bafe-8b5056a230ea
+
+	column ID_Cedolino
+		dataType: int64
+		formatString: 0
+		lineageTag: 8be9c134-960b-444e-ad37-af590dbf8333
+		summarizeBy: sum
+		sourceColumn: ID_Cedolino
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mese Competenza'
+		dataType: string
+		lineageTag: d7fa525b-d5c2-4c4a-afaa-9dde167b9a7a
+		summarizeBy: none
+		sourceColumn: Mese Competenza
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dipendente
+		dataType: string
+		lineageTag: ded9210a-78e0-4007-aa16-ce17a5c99ac8
+		summarizeBy: none
+		sourceColumn: Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column CCNL
+		dataType: string
+		lineageTag: 60bc1a5b-99e4-4e32-96eb-b28ac7aaf827
+		summarizeBy: none
+		sourceColumn: CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lordo Aziendale'
+		dataType: decimal
+		lineageTag: 0f31ed16-3060-4d39-acb2-e823e9118848
+		summarizeBy: sum
+		sourceColumn: Lordo Aziendale
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Trattenute Totali (Stato/INPS)'
+		dataType: decimal
+		lineageTag: 3261aaf2-8a64-41f6-b853-b900503c4d75
+		summarizeBy: sum
+		sourceColumn: Trattenute Totali (Stato/INPS)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column '% Incidenza Cuneo su Lordo'
+		dataType: double
+		lineageTag: 84436b98-cb5b-4aec-9cc2-589236d3974e
+		summarizeBy: sum
+		sourceColumn: % Incidenza Cuneo su Lordo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Netto in Tasca'
+		dataType: decimal
+		lineageTag: d3a9bf54-d6ff-4660-bea5-98f5e1020747
+		summarizeBy: sum
+		sourceColumn: Netto in Tasca
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition VW_12_Incidenza_Cuneo_Fiscale = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_12_Incidenza_Cuneo_Fiscale = ERP_Payroll_System{[Schema="dbo",Item="VW_12_Incidenza_Cuneo_Fiscale"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(dbo_VW_12_Incidenza_Cuneo_Fiscale,{{"Lordo Aziendale", Currency.Type}, {"Netto in Tasca", Currency.Type}, {"Trattenute Totali (Stato/INPS)", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

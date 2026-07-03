@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "2911607eb3799c29e4c4",
+  "displayName": "Generatore Cedolini",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "b1737dfab6819833025c",
+    "type": "Default",
+    "parameters": []
+  }
+}

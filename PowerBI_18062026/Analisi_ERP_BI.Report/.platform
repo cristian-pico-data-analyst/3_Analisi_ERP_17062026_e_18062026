@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Analisi_ERP_BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "68e13f16-94e5-43e4-9c8d-0f1f3013ddbd"
+  }
+}

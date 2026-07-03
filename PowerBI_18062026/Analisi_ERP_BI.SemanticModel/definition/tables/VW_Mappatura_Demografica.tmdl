@@ -1,0 +1,58 @@
+table VW_Mappatura_Demografica
+	lineageTag: 7ed830ab-431b-4de9-ba8d-d13151e8155b
+
+	column 'Tipologia di CCNL'
+		dataType: string
+		lineageTag: 14ae1297-380e-425d-9e11-7fcef9d5c674
+		summarizeBy: none
+		sourceColumn: Tipologia di CCNL
+
+		annotation SummarizationSetBy = Automatic
+
+	column Livello
+		dataType: string
+		lineageTag: c422e6b4-0133-4030-8033-0f64b78a21c2
+		summarizeBy: none
+		sourceColumn: Livello
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Totale Risorse'
+		dataType: int64
+		formatString: 0
+		lineageTag: 49fdffc8-afcd-48d7-90ea-556a2873c3f7
+		summarizeBy: sum
+		sourceColumn: Totale Risorse
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eta Media'
+		dataType: int64
+		formatString: 0
+		lineageTag: ce3a886e-d3ce-470d-b4cb-ad0175e5fcbf
+		summarizeBy: sum
+		sourceColumn: Eta Media
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero Part-Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cccc67c-b99d-4184-a570-44cdb187be33
+		summarizeBy: sum
+		sourceColumn: Numero Part-Time
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_Mappatura_Demografica = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Mappatura_Demografica = ERP_Payroll_System{[Schema="dbo",Item="VW_Mappatura_Demografica"]}[Data]
+				in
+				    dbo_VW_Mappatura_Demografica
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "87c5767009720697cccc",
+  "position": {
+    "x": 8.92430278884462,
+    "y": 404.1434262948207,
+    "z": 3000,
+    "height": 221.83266932270914,
+    "width": 699.92031872509961,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                    }
+                  },
+                  "Property": "CCNL"
+                }
+              },
+              "queryRef": "VW_11_Oneri_Sociali_Costo_Aziendale.CCNL",
+              "nativeQueryRef": "CCNL",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                    }
+                  },
+                  "Property": "Dipendente"
+                }
+              },
+              "queryRef": "VW_11_Oneri_Sociali_Costo_Aziendale.Dipendente",
+              "nativeQueryRef": "Dipendente",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_13_Previsione_Liquidazione_Accruals"
+                        }
+                      },
+                      "Property": "Fondo TFR Accantonato"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_13_Previsione_Liquidazione_Accruals.Fondo TFR Accantonato)",
+              "nativeQueryRef": "Fondo TFR Accantonato",
+              "displayName": "Fondo TFR Accantonato"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_13_Previsione_Liquidazione_Accruals"
+                        }
+                      },
+                      "Property": "Debito Ferie Monetizzato"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_13_Previsione_Liquidazione_Accruals.Debito Ferie Monetizzato)",
+              "nativeQueryRef": "Debito Ferie Monetizzato",
+              "displayName": "Debito Ferie Monetizzato"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_13_Previsione_Liquidazione_Accruals"
+                        }
+                      },
+                      "Property": "Esposizione Finanziaria Totale"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_13_Previsione_Liquidazione_Accruals.Esposizione Finanziaria Totale)",
+              "nativeQueryRef": "Esposizione Finanziaria Totale",
+              "displayName": "Esposizione Finanziaria Totale"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "VW_11_Oneri_Sociali_Costo_Aziendale.CCNL"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                    }
+                  },
+                  "Property": "CCNL"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "VW_11_Oneri_Sociali_Costo_Aziendale.Dipendente"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  }
+}

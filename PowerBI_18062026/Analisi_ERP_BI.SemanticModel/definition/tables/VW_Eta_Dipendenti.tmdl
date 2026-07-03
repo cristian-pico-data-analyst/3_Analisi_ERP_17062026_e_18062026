@@ -1,0 +1,47 @@
+table VW_Eta_Dipendenti
+	lineageTag: 40991f96-96cd-4890-b411-79658807bb8f
+
+	column ID_Dipendente
+		dataType: int64
+		formatString: 0
+		lineageTag: f06c2a13-c913-401e-8e16-5a40172ddb47
+		summarizeBy: sum
+		sourceColumn: ID_Dipendente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome
+		dataType: string
+		lineageTag: 2fc37fb8-e5de-4954-a70d-a4e35355e2f0
+		summarizeBy: none
+		sourceColumn: Nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cognome
+		dataType: string
+		lineageTag: 399656cc-bb6e-4cd5-bf53-5d6e315e6b47
+		summarizeBy: none
+		sourceColumn: Cognome
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Eta Attuale'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80b7721c-a287-4e96-a3d8-e29226680466
+		summarizeBy: sum
+		sourceColumn: Eta Attuale
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VW_Eta_Dipendenti = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Databases("CRISTIAN_PICO\SQLEXPRESS"),
+				    ERP_Payroll_System = Source{[Name="ERP_Payroll_System"]}[Data],
+				    dbo_VW_Eta_Dipendenti = ERP_Payroll_System{[Schema="dbo",Item="VW_Eta_Dipendenti"]}[Data]
+				in
+				    dbo_VW_Eta_Dipendenti
+

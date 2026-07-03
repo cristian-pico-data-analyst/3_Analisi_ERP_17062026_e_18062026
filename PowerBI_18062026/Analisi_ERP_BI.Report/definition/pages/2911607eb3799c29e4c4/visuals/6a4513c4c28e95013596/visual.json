@@ -1,0 +1,84 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6a4513c4c28e95013596",
+  "position": {
+    "x": 0,
+    "y": 654.02390438247,
+    "z": 5000,
+    "height": 66.294820717131472,
+    "width": 433.46613545816729,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_BustaPaga_LibroUnico"
+                        }
+                      },
+                      "Property": "Ferie Maturate Mese"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_BustaPaga_LibroUnico.Ferie Maturate Mese)",
+              "nativeQueryRef": "Ferie Maturate Mese",
+              "displayName": "Ferie Maturate Mese"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_BustaPaga_LibroUnico"
+                        }
+                      },
+                      "Property": "Ferie Residue Totali"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_BustaPaga_LibroUnico.Ferie Residue Totali)",
+              "nativeQueryRef": "Ferie Residue Totali",
+              "displayName": "Ferie Residue Totali"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_BustaPaga_LibroUnico"
+                        }
+                      },
+                      "Property": "TFR Accantonato Anno"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_BustaPaga_LibroUnico.TFR Accantonato Anno)",
+              "nativeQueryRef": "TFR Accantonato Anno",
+              "displayName": "TFR Accantonato Anno"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

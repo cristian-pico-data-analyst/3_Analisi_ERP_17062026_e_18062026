@@ -1,0 +1,176 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "dd2fd7535512a6266aab",
+  "position": {
+    "x": 708.84462151394416,
+    "y": 123.66533864541832,
+    "z": 2000,
+    "height": 502.31075697211151,
+    "width": 571.15537848605572,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                    }
+                  },
+                  "Property": "CCNL"
+                }
+              },
+              "queryRef": "VW_11_Oneri_Sociali_Costo_Aziendale.CCNL",
+              "nativeQueryRef": "CCNL",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                        }
+                      },
+                      "Property": "Lordo Dipendente"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_11_Oneri_Sociali_Costo_Aziendale.Lordo Dipendente)",
+              "nativeQueryRef": "Lordo Dipendente",
+              "displayName": "Lordo Dipendente"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                        }
+                      },
+                      "Property": "Oneri Sociali INPS Azienda"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_11_Oneri_Sociali_Costo_Aziendale.Oneri Sociali INPS Azienda)",
+              "nativeQueryRef": "Oneri Sociali INPS Azienda",
+              "displayName": "Oneri Sociali INPS Azienda"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                        }
+                      },
+                      "Property": "Accantonamento TFR Mese"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(VW_11_Oneri_Sociali_Costo_Aziendale.Accantonamento TFR Mese)",
+              "nativeQueryRef": "Accantonamento TFR Mese",
+              "displayName": "Accantonamento TFR Mese"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "VW_11_Oneri_Sociali_Costo_Aziendale"
+                      }
+                    },
+                    "Property": "Lordo Dipendente"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
